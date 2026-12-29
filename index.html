@@ -37,7 +37,7 @@ textarea{width:100%;height:70px}button{cursor:pointer}.ctl{display:flex;gap:10px
 <div class="card"><h2>Data</h2>
 <textarea id="paste" placeholder="Paste CSV with a header row (needs columns: Date or Draw Date, Prize group, NUM)"></textarea>
 <div class="ctl"><button id="load">Analyze pasted CSV</button><input type="file" id="file" accept=".csv,.txt"><button id="demo">Demo data</button></div>
-<p class="note">Runs entirely in your browser. Currently showing <b id="src">demo data</b>.</p></div>
+<p class="note">Runs entirely in your browser. Currently showing <b id="src">no data</b>.</p></div>
 
 <div class="card"><h2>Overview</h2><div class="stats" id="ov"></div></div>
 
@@ -68,7 +68,7 @@ textarea{width:100%;height:70px}button{cursor:pointer}.ctl{display:flex;gap:10px
 <script>
 const $=id=>document.getElementById(id),f=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'–';
 const G=['First','Second','Third','Starter','Consolation'],CNT={First:1,Second:1,Third:1,Starter:10,Consolation:10};
-const P={First:[2000,3000],Second:[1000,2000],Third:[490,1000],Starter:[60,0],Consolation:[250,0]};
+const P={First:[2000,3000],Second:[1000,2000],Third:[490,800],Starter:[250,0],Consolation:[60,0]};
 let E=[],dates=[],by=new Map(),D=0;
 function lg(z){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=z,t=z+5.5;t-=(z+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/z)}
 function Q(a,x){if(x<=0)return 1;if(x<a+1){let ap=a,sum=1/a,del=sum;for(let i=0;i<500;i++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-12)break}return 1-sum*Math.exp(-x+a*Math.log(x)-lg(a))}
@@ -121,5 +121,5 @@ $('scope').onchange=hc;
 $('load').onclick=()=>load(parse($('paste').value),'pasted CSV');
 $('file').onchange=e=>{const r=new FileReader();r.onload=()=>load(parse(r.result),e.target.files[0].name);r.readAsText(e.target.files[0])};
 $('demo').onclick=()=>load(demo(),'demo data');
-fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const p=parse(t);if(!p.length)throw 0;load(p,'data.csv')}).catch(()=>load(demo(),'demo data'));
+fetch('data.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const p=parse(t);if(!p.length)throw 0;load(p,'data.csv')}).catch(()=>{$('meta').textContent='Could not load data.csv. Paste or choose a CSV below, or press Demo data.'});
 </script></body></html>
